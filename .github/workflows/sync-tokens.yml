@@ -1,0 +1,105 @@
+# ============================================================
+# sync-tokens.yml
+#
+# 觸發條件：
+#   1. 手動觸發（workflow_dispatch）
+#   2. Figma Webhook 推送到 /api/figma-webhook 時觸發
+#      （需要自訂 webhook receiver，暫時用 repository_dispatch 模擬）
+#   3. 每週一 00:00 UTC 定期同步（兜底機制）
+#
+# 流程：
+#   Figma Variables API → Token Lint → Breaking Change Detection
+#   → tokens.css + tailwind.config.ts → 自動開 PR
+# ============================================================
+
+name: Sync Figma Tokens
+
+on:
+  workflow_dispatch:
+    inputs:
+      fail_on_breaking:
+        description: "Breaking change 是否直接失敗（預設：false，只警告）"
+        type: boolean
+        default: false
+
+  repository_dispatch:
+    types: [figma-variables-updated]
+
+  schedule:
+    - cron: "0 0 * * 1" # 每週一 00:00 UTC
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-tokens:
+    name: Sync Figma Variables → Tokens
+    runs-on: ubuntu-latest
+
+    steps:
+      # ── 1. Checkout ──────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ── 2. Setup Node.js ─────────────────────────────────
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      # ── 3. Install dependencies ──────────────────────────
+      - name: Install dependencies
+        run: npm ci
+
+      # ── 4. Run sync script ───────────────────────────────
+      - name: Sync Figma tokens
+        env:
+          FIGMA_API_KEY: ${{ secrets.FIGMA_API_KEY }}
+          FIGMA_FILE_KEY: ${{ secrets.FIGMA_FILE_KEY }}
+          FAIL_ON_BREAKING: ${{ inputs.fail_on_breaking || 'false' }}
+        run: npm run sync-tokens
+
+      # ── 5. Check if anything changed ─────────────────────
+      - name: Check for changes
+        id: changes
+        run: |
+          git diff --quiet || echo "changed=true" >> $GITHUB_OUTPUT
+
+      # ── 6. Create PR if changed ───────────────────────────
+      - name: Create Pull Request
+        if: steps.changes.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: "chore/sync-figma-tokens"
+          delete-branch: true
+          commit-message: "chore: sync Figma tokens"
+          title: "chore: sync Figma tokens"
+          body: |
+            ## Figma Token 同步
+
+            此 PR 由 **Sync Figma Tokens** workflow 自動建立。
+
+            ### 變更內容
+            - `src/styles/tokens.css` — CSS Custom Properties（Primitive + Semantic Light/Dark）
+            - `tailwind.config.ts` — Tailwind 色彩設定
+            - `tokens/snapshot.json` — Token 快照（用於 Breaking Change Detection）
+
+            ### 檢查清單
+            - [ ] 確認新增/移除的 token 符合預期
+            - [ ] 如有 ⚠️ Breaking Change 警告，確認影響範圍
+            - [ ] Visual Regression Tests 通過
+
+            ---
+            *由 `scripts/sync-figma-tokens.ts` 自動產生，來源：Figma Variables*
+          labels: |
+            tokens
+            automated
+          reviewers: ""
+
+      # ── 7. No changes ─────────────────────────────────────
+      - name: No changes detected
+        if: steps.changes.outputs.changed != 'true'
+        run: echo "✅ Tokens are already up to date, no PR needed."

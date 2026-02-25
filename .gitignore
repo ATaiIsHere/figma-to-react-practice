@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+
+# 以下兩個檔案由 sync-figma-tokens.ts 自動產生，commit 到 repo 是預期行為
+# src/styles/tokens.css
+# tailwind.config.ts
+
+*storybook.log
+storybook-static

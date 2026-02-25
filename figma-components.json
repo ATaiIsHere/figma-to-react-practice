@@ -1,0 +1,423 @@
+{
+  "$schema": "./figma-components.schema.json",
+  "_meta": {
+    "figmaFileKey": "awmp5bjhM7himC7J6CFNZJ",
+    "figmaFileUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/Obra-shadcn-ui-kit-community-edition--Community-",
+    "totalComponents": 51,
+    "lastSyncedAt": "2026-02-24"
+  },
+  "components": [
+    {
+      "name": "Accordion",
+      "figmaPageId": "842:49174",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49174",
+      "status": "not-started",
+      "complexity": "medium",
+      "notes": ""
+    },
+    {
+      "name": "Alert",
+      "figmaPageId": "842:44439",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-44439",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": ""
+    },
+    {
+      "name": "Alert Dialog",
+      "figmaPageId": "842:51942",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-51942",
+      "status": "not-started",
+      "complexity": "medium",
+      "notes": ""
+    },
+    {
+      "name": "Aspect Ratio",
+      "figmaPageId": "842:52053",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-52053",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": ""
+    },
+    {
+      "name": "Avatar",
+      "figmaPageId": "842:44440",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-44440",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": ""
+    },
+    {
+      "name": "Badge",
+      "figmaPageId": "842:44441",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-44441",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": ""
+    },
+    {
+      "name": "Breadcrumb",
+      "figmaPageId": "842:51940",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-51940",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": ""
+    },
+    {
+      "name": "Button",
+      "figmaPageId": "842:44442",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-44442",
+      "componentSetId": "9:1071",
+      "status": "done",
+      "complexity": "low",
+      "notes": "Variant: Primary|Secondary|Outline|Ghost|Destructive; Size: Default|Small|Large|Extra Large|Mini; Roundness: Default|Full; link is code-only"
+    },
+    {
+      "name": "Button Group",
+      "figmaPageId": "842:44448",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-44448",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": ""
+    },
+    {
+      "name": "Card",
+      "figmaPageId": "842:49175",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49175",
+      "componentSetId": "179:29234",
+      "status": "done",
+      "complexity": "low",
+      "notes": ""
+    },
+    {
+      "name": "Carousel",
+      "figmaPageId": "842:52056",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-52056",
+      "componentSetId": "164:18293",
+      "status": "done",
+      "complexity": "high",
+      "notes": ""
+    },
+    {
+      "name": "Charts",
+      "figmaPageId": "842:52058",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-52058",
+      "status": "not-started",
+      "complexity": "high",
+      "notes": "Requires charting library (recharts)"
+    },
+    {
+      "name": "Checkbox",
+      "figmaPageId": "842:49183",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49183",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": ""
+    },
+    {
+      "name": "Command",
+      "figmaPageId": "842:52048",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-52048",
+      "status": "not-started",
+      "complexity": "high",
+      "notes": "Command palette with search, requires cmdk"
+    },
+    {
+      "name": "Data Table",
+      "figmaPageId": "842:49179",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49179",
+      "status": "not-started",
+      "complexity": "high",
+      "notes": "Requires @tanstack/react-table"
+    },
+    {
+      "name": "Date Picker & Calendar",
+      "figmaPageId": "842:49186",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49186",
+      "status": "not-started",
+      "complexity": "high",
+      "notes": "Requires react-day-picker"
+    },
+    {
+      "name": "Dialog",
+      "figmaPageId": "842:51941",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-51941",
+      "status": "not-started",
+      "complexity": "medium",
+      "notes": "Modal overlay with focus trap"
+    },
+    {
+      "name": "Drawer",
+      "figmaPageId": "842:52050",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-52050",
+      "status": "not-started",
+      "complexity": "medium",
+      "notes": ""
+    },
+    {
+      "name": "Empty",
+      "figmaPageId": "842:44451",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-44451",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": "Empty state placeholder"
+    },
+    {
+      "name": "Field",
+      "figmaPageId": "842:49181",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49181",
+      "status": "not-started",
+      "complexity": "medium",
+      "notes": "Form field wrapper with label + error"
+    },
+    {
+      "name": "Hover Card",
+      "figmaPageId": "842:52051",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-52051",
+      "status": "not-started",
+      "complexity": "medium",
+      "notes": ""
+    },
+    {
+      "name": "Icon Button",
+      "figmaPageId": "842:44443",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-44443",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": ""
+    },
+    {
+      "name": "Input & Input Group",
+      "figmaPageId": "842:49172",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49172",
+      "status": "not-started",
+      "complexity": "medium",
+      "notes": ""
+    },
+    {
+      "name": "Input File",
+      "figmaPageId": "842:49173",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49173",
+      "status": "not-started",
+      "complexity": "medium",
+      "notes": ""
+    },
+    {
+      "name": "Input OTP",
+      "figmaPageId": "842:49177",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49177",
+      "status": "not-started",
+      "complexity": "medium",
+      "notes": ""
+    },
+    {
+      "name": "Item",
+      "figmaPageId": "885:3081",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=885-3081",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": "List item primitive"
+    },
+    {
+      "name": "Kbd",
+      "figmaPageId": "842:49171",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49171",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": "Keyboard key display"
+    },
+    {
+      "name": "Label",
+      "figmaPageId": "842:49170",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49170",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": ""
+    },
+    {
+      "name": "Link Button",
+      "figmaPageId": "842:44446",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-44446",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": ""
+    },
+    {
+      "name": "Loading Button",
+      "figmaPageId": "842:44444",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-44444",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": "Button with loading spinner state"
+    },
+    {
+      "name": "Navigation Menu",
+      "figmaPageId": "842:51938",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-51938",
+      "status": "not-started",
+      "complexity": "high",
+      "notes": ""
+    },
+    {
+      "name": "Pagination",
+      "figmaPageId": "842:51939",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-51939",
+      "componentSetId": "133:11358",
+      "status": "done",
+      "complexity": "medium",
+      "notes": "PaginationButton componentSetId: 133:12195"
+    },
+    {
+      "name": "Popover",
+      "figmaPageId": "1746:12100",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=1746-12100",
+      "status": "not-started",
+      "complexity": "medium",
+      "notes": "Floating content with positioning"
+    },
+    {
+      "name": "Progress",
+      "figmaPageId": "842:49187",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49187",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": ""
+    },
+    {
+      "name": "Radio",
+      "figmaPageId": "842:49182",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49182",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": ""
+    },
+    {
+      "name": "Resizable",
+      "figmaPageId": "842:52055",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-52055",
+      "status": "not-started",
+      "complexity": "high",
+      "notes": "Requires react-resizable-panels"
+    },
+    {
+      "name": "Scroll Area",
+      "figmaPageId": "842:52054",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-52054",
+      "status": "not-started",
+      "complexity": "medium",
+      "notes": "Custom scrollbar"
+    },
+    {
+      "name": "Select & Combobox",
+      "figmaPageId": "842:49185",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49185",
+      "status": "not-started",
+      "complexity": "high",
+      "notes": ""
+    },
+    {
+      "name": "Separator",
+      "figmaPageId": "842:49137",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49137",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": ""
+    },
+    {
+      "name": "Sheet",
+      "figmaPageId": "842:52049",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-52049",
+      "status": "not-started",
+      "complexity": "medium",
+      "notes": "Side panel / slide-over"
+    },
+    {
+      "name": "Sidebar",
+      "figmaPageId": "842:51929",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-51929",
+      "status": "not-started",
+      "complexity": "high",
+      "notes": "Navigation sidebar with collapsible sections"
+    },
+    {
+      "name": "Skeleton",
+      "figmaPageId": "842:52052",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-52052",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": "Loading placeholder"
+    },
+    {
+      "name": "Slider",
+      "figmaPageId": "842:49188",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49188",
+      "status": "not-started",
+      "complexity": "medium",
+      "notes": ""
+    },
+    {
+      "name": "Sonner",
+      "figmaPageId": "842:51943",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-51943",
+      "status": "not-started",
+      "complexity": "medium",
+      "notes": "Toast notification system"
+    },
+    {
+      "name": "Spinner",
+      "figmaPageId": "842:44445",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-44445",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": "Loading spinner"
+    },
+    {
+      "name": "Switch",
+      "figmaPageId": "842:49184",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49184",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": ""
+    },
+    {
+      "name": "Table",
+      "figmaPageId": "842:49176",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49176",
+      "status": "not-started",
+      "complexity": "medium",
+      "notes": "HTML table wrapper"
+    },
+    {
+      "name": "Tabs",
+      "figmaPageId": "842:50580",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-50580",
+      "status": "not-started",
+      "complexity": "medium",
+      "notes": ""
+    },
+    {
+      "name": "Textarea",
+      "figmaPageId": "842:49180",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-49180",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": ""
+    },
+    {
+      "name": "Toggle & Toggle Group",
+      "figmaPageId": "842:44447",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-44447",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": ""
+    },
+    {
+      "name": "Tooltip",
+      "figmaPageId": "842:44449",
+      "figmaPageUrl": "https://www.figma.com/design/awmp5bjhM7himC7J6CFNZJ/?node-id=842-44449",
+      "status": "not-started",
+      "complexity": "low",
+      "notes": ""
+    }
+  ]
+}

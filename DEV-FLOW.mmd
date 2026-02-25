@@ -1,0 +1,70 @@
+flowchart TD
+    subgraph FIGMA["🎨 Figma（設計來源）"]
+        FV["Variables<br/>Primitive → Semantic → Component"]
+        FC["Components<br/>Variants + Properties + Auto Layout"]
+    end
+
+    subgraph TOKEN["第一層：Token 管道（完全自動化）"]
+        TS["Tokens Studio 插件<br/>匯出 tokens.json"]
+        GIT1["GitHub Repo<br/>tokens.json"]
+        SD["Style Dictionary<br/>GitHub Actions 觸發"]
+        TW["tailwind.config.ts<br/>+ CSS Variables"]
+    end
+
+    subgraph COMP["第二層：元件生成（AI 輔助）"]
+        MCP["Figma MCP Server<br/>Figma 桌面版開啟"]
+        VSCODE["VS Code<br/>Copilot Agent Mode"]
+        RULES[".github/copilot-instructions.md<br/>元件結構規範"]
+        GEN["生成 React Component<br/>.tsx + Tailwind class"]
+        REVIEW["⚠️ 人工 Review<br/>確認 props / 結構正確"]
+    end
+
+    subgraph BIND["第三層：綁定對應關係"]
+        CC["Figma Code Connect<br/>.figma.tsx 映射檔"]
+        PUBLISH["發布到 Figma Dev Mode<br/>顯示真實 React 使用範例"]
+    end
+
+    subgraph REPO["程式碼 Repo"]
+        COMP_FILE["components/<br/>Button.tsx / Card.tsx / Input.tsx"]
+        SB["Storybook<br/>元件文件 + 視覺測試"]
+    end
+
+    subgraph ITERATE["🔁 持續迭代"]
+        CHANGE["設計師更新 Figma 元件"]
+        REF["Copilot Agent<br/>現有元件 context + 新 Figma Link"]
+        DIFF["最小 diff 修改<br/>不重寫整個元件"]
+        PR["PR → Review → Merge"]
+    end
+
+    FV ===>|"Export Variables plugin"| TS
+    TS ===>|"Git sync"| GIT1
+    GIT1 ===>|"GitHub Actions"| SD
+    SD ===>|"build"| TW
+
+    FC ===>|"複製 Figma Link"| MCP
+    MCP ===>|"讀取設計資料"| VSCODE
+    RULES ===>|"約束生成規則"| VSCODE
+    TW ===>|"token 對應"| VSCODE
+    VSCODE ===>|"生成程式碼"| GEN
+    GEN ===>|"送審"| REVIEW
+    REVIEW ===>|"確認正確"| COMP_FILE
+
+    COMP_FILE ===>|"建立映射"| CC
+    CC ===>|"publish"| PUBLISH
+    PUBLISH -.->|"Dev Mode 顯示正確用法"| FC
+
+    COMP_FILE ===>|"自動產生"| SB
+
+    CHANGE ===>|"新 Figma Link"| REF
+    COMP_FILE -.->|"現有元件作為 context"| REF
+    REF ===>|"diff 式修改"| DIFF
+    DIFF ===>|"提交"| PR
+    PR ===>|"merge"| COMP_FILE
+
+    style FIGMA fill:#f0e6ff,stroke:#7c3aed,color:#1e1b4b
+    style TOKEN fill:#e0f2fe,stroke:#0369a1,color:#0c2340
+    style COMP fill:#dcfce7,stroke:#15803d,color:#052e16
+    style BIND fill:#ffe4e6,stroke:#be123c,color:#1e0a0e
+    style REPO fill:#fff7ed,stroke:#c2410c,color:#1c0a00
+    style ITERATE fill:#fefce8,stroke:#a16207,color:#1c1400
+    style REVIEW fill:#fca5a5,stroke:#dc2626,color:#1e0000
