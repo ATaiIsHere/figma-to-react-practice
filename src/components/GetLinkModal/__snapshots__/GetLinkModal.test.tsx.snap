@@ -1,0 +1,250 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GetLinkModal — snapshot > matches snapshot (default props) 1`] = `
+<div
+  class="bg-white rounded-[12px] w-[480px] flex flex-col overflow-hidden shadow-lg h-[585px]"
+>
+  <div
+    class="flex items-center h-[56px] pl-6 pr-4 border-b border-[#f3f4f6] shrink-0"
+  >
+    <span
+      class="flex-1 text-[16px] font-medium leading-6 text-[#343a40] truncate pr-2"
+    >
+      取得連結
+    </span>
+    <button
+      aria-label="關閉"
+      class="flex items-center justify-center size-[24px] rounded-full shrink-0 text-gray-600 hover:bg-gray-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        fill="none"
+        height="20"
+        viewBox="0 0 20 20"
+        width="20"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M15 5L5 15M5 5l10 10"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+        />
+      </svg>
+    </button>
+  </div>
+  <div
+    class="flex flex-col flex-1 overflow-y-auto"
+  >
+    <div
+      class="flex flex-col items-center gap-3 px-6 pt-4"
+    >
+      <div
+        aria-label="連結類型"
+        class="flex gap-[2px] items-center self-start bg-gray-200 p-[2px] rounded-[4px]"
+        role="tablist"
+      >
+        <button
+          aria-selected="true"
+          class="w-[88px] py-2 px-4 rounded-[2px] text-[14px] leading-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring bg-white text-gray-800 font-medium shadow-sm"
+          role="tab"
+          type="button"
+        >
+          標準
+        </button>
+        <button
+          aria-selected="false"
+          class="w-[88px] py-2 px-4 rounded-[2px] text-[14px] leading-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring text-gray-600 hover:text-gray-800"
+          role="tab"
+          type="button"
+        >
+          進階
+        </button>
+      </div>
+      <div
+        class="relative size-[200px] rounded-[8px] overflow-hidden bg-gray-100 shrink-0"
+      >
+        <img
+          alt="伯希和PELLIOT 登山服硬核全防護硬殼外套"
+          class="size-full object-cover"
+          src="https://example.com/product.jpg"
+        />
+      </div>
+      <div
+        class="flex flex-col gap-1 w-full"
+      >
+        <p
+          class="text-[18px] font-medium leading-6 text-[#303030] whitespace-pre-wrap"
+        >
+          伯希和PELLIOT 登山服硬核全防護硬殼外套
+        </p>
+        <div
+          class="flex items-baseline gap-3"
+        >
+          <span
+            class="text-brand font-medium"
+          >
+            <span
+              class="text-[16px] leading-7"
+            >
+              $
+            </span>
+            <span
+              class="text-[26px] font-bold leading-8"
+            >
+              1,899
+            </span>
+          </span>
+          <span
+            class="text-[14px] leading-[22px] text-gray-500 line-through"
+          >
+            $
+            2,299
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="flex flex-col gap-[10px] px-[14px] pt-3"
+    >
+      <div
+        class="flex items-center justify-between w-full bg-brand-subtle px-2 py-[10px] rounded-[4px]"
+      >
+        <div
+          class="flex items-center gap-[4px] text-[14px] leading-5"
+        >
+          <span
+            class="text-gray-500"
+          >
+            分潤比例:
+          </span>
+          <span
+            class="font-semibold text-[#343a40]"
+          >
+            15
+            %
+          </span>
+        </div>
+        <div
+          class="flex items-center gap-[4px]"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="16"
+            viewBox="0 0 16 16"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect
+              height="5"
+              rx="1"
+              stroke="#717680"
+              stroke-width="1.2"
+              width="12"
+              x="2"
+              y="6"
+            />
+            <path
+              d="M8 6V14M3 9h10"
+              stroke="#717680"
+              stroke-linecap="round"
+              stroke-width="1.2"
+            />
+            <path
+              d="M5.5 6C5.5 6 4 5.5 4 4C4 2.895 4.895 2 6 2C7 2 8 3.5 8 3.5"
+              stroke="#717680"
+              stroke-linecap="round"
+              stroke-width="1.2"
+            />
+            <path
+              d="M10.5 6C10.5 6 12 5.5 12 4C12 2.895 11.105 2 10 2C9 2 8 3.5 8 3.5"
+              stroke="#717680"
+              stroke-linecap="round"
+              stroke-width="1.2"
+            />
+          </svg>
+          <span
+            class="text-[14px] leading-5 text-gray-500"
+          >
+            預估收益:
+          </span>
+          <span
+            class="text-[14px] leading-5 font-semibold text-brand"
+          >
+            $
+            99
+          </span>
+        </div>
+      </div>
+      <div
+        class="flex items-center gap-1 w-full"
+      >
+        <svg
+          aria-hidden="true"
+          class="shrink-0"
+          fill="none"
+          height="20"
+          viewBox="0 0 20 20"
+          width="20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle
+            cx="10"
+            cy="10"
+            fill="#F97316"
+            r="9"
+          />
+          <path
+            d="M10 6v5"
+            stroke="#fff"
+            stroke-linecap="round"
+            stroke-width="1.5"
+          />
+          <circle
+            cx="10"
+            cy="13.5"
+            fill="#fff"
+            r="0.75"
+          />
+        </svg>
+        <p
+          class="text-[13px] leading-[18px] text-[#999]"
+        >
+          分潤金額以後台最終結算報表為準
+        </p>
+      </div>
+    </div>
+  </div>
+  <div
+    class="flex flex-col gap-2 px-6 pt-2 pb-5 shrink-0"
+  >
+    <p
+      class="text-[14px] font-medium leading-5 text-gray-800"
+    >
+      請複製短連結進行分享
+    </p>
+    <div
+      class="flex items-center gap-2 w-full"
+    >
+      <div
+        class="flex-1 min-w-0 bg-gray-100 rounded-[4px] px-3 py-[10px]"
+      >
+        <p
+          class="text-[14px] leading-5 text-gray-500 truncate"
+        >
+          https://s.momoshop.com.tw/aik123
+        </p>
+      </div>
+      <button
+        class="shrink-0 h-[40px] px-[12px] rounded-[4px] bg-affiliate-cta text-white text-[14px] leading-5 hover:opacity-90 active:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        type="button"
+      >
+        複製連結
+      </button>
+    </div>
+  </div>
+</div>
+`;

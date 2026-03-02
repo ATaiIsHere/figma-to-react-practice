@@ -25,16 +25,16 @@ This skill provides a structured workflow for translating Figma designs into pro
 
 ### Step 0: Set up Figma MCP (if not already configured)
 
-If any MCP call fails because Figma MCP is not connected, pause and set it up:
+If any MCP call fails because Figma MCP is not connected, pause and inform the user to configure it:
 
-1. Add the Figma MCP:
-   - `codex mcp add figma --url https://mcp.figma.com/mcp`
-2. Enable remote MCP client:
-   - Set `[features].rmcp_client = true` in `config.toml` **or** run `codex --enable rmcp_client`
-3. Log in with OAuth:
-   - `codex mcp login figma`
+1. **MCP server URL:** `https://mcp.figma.com/mcp`
+2. **Authentication:** OAuth via Figma account (exact steps depend on the AI agent / MCP client being used)
+3. After authentication, restart the agent session and continue from Step 1.
 
-After successful login, the user will have to restart codex. You should finish your answer and tell them so when they try again they can continue with Step 1.
+> The configuration steps differ per tool. For example:
+> - **GitHub Copilot / VS Code:** Add the MCP server via the MCP settings UI or `mcp.json`
+> - **Cursor:** Add via Settings → MCP
+> - **Other agents:** Refer to the agent's documentation for adding a remote MCP server
 
 ### Step 1: Get Node ID
 
@@ -57,11 +57,11 @@ When the user provides a Figma URL, extract the file key and node ID to pass as 
 - File key: `kL9xQn2VwM8pYrTb4ZcHjF`
 - Node ID: `42-15`
 
-#### Option B: Use Current Selection from Figma Desktop App (figma-desktop MCP only)
+#### Option B: Use Current Selection from Figma Desktop App
 
-When using the `figma-desktop` MCP and the user has NOT provided a URL, the tools automatically use the currently selected node from the open Figma file in the desktop app.
+Some MCP clients support a local Figma desktop integration that automatically reads the currently selected node from the open Figma file, without requiring a URL.
 
-**Note:** Selection-based prompting only works with the `figma-desktop` MCP server. The remote server requires a link to a frame or layer to extract context. The user must have the Figma desktop app open with a node selected.
+**Note:** This only works when the agent is configured with a local/desktop Figma MCP server. The remote server (`mcp.figma.com`) always requires an explicit node link.
 
 ### Step 2: Fetch Design Context
 
@@ -125,7 +125,7 @@ Strive for pixel-perfect visual parity with the Figma design.
 **Guidelines:**
 
 - Prioritize Figma fidelity to match designs exactly
-- Avoid hardcoded values - use design tokens from Figma where available
+- Follow the **Color / Token Handling Rules** below for all color values
 - When conflicts arise between design system tokens and Figma specs, prefer design system tokens but adjust spacing or sizes minimally to match visuals
 - Follow WCAG requirements for accessibility
 - Add component documentation as needed
@@ -144,6 +144,39 @@ Before marking complete, validate the final UI against the Figma screenshot.
 - [ ] Assets render correctly
 - [ ] Accessibility standards met
 
+## Figma Property → React Prop Decision Rules
+
+Before generating props, apply the following filter to every Figma property found on a component set.
+
+### Rule 1 — Props must originate from Figma
+
+Only create a React prop if the value is explicitly defined as a **Figma component property** (variant, boolean, text, or instance swap) on the node itself.
+
+- ✅ Figma `variant` property `Size=sm|md|lg` → `size` prop
+- ✅ Figma boolean property `Disabled` → `disabled` prop
+- ❌ Behavior or layout idea inferred from outside the Figma file (e.g., `orientation`) → **do not add**
+
+If a prop would be useful but has no Figma origin, mark it as `// code-only` in the CVA declaration and **omit it from `.figma.tsx`** entirely.
+
+### Rule 2 — Layout/content configuration is caller's responsibility
+
+A Figma property that controls **how many child items appear** or **how child items are sized** is not a prop on the parent component. It is a layout decision made by the consumer via `className`.
+
+Ask: *"Does this property change the component's own visual state, or does it only rearrange/resize its children?"*
+
+| Figma property | Maps to | Reason |
+|---|---|---|
+| `Size=sm/md/lg` on Button | `size` prop | Changes the component's own padding/height |
+| `Variant=outline/filled` | `variant` prop | Changes the component's own visual style |
+| `Slides=1/2/3` on Carousel | `<CarouselItem className="basis-1/2">` at call site | Only changes child width ratio — caller decides |
+| `Columns=2/3/4` on Grid | `className="grid-cols-3"` at call site | Only changes layout structure |
+
+### Rule 3 — Figma instance swap ≠ always a prop
+
+An instance swap (e.g., swapping an icon) may be better expressed as a React `children` or a typed slot prop rather than an enum, especially when the set of values is open-ended.
+
+---
+
 ## Implementation Rules
 
 ### Component Organization
@@ -159,9 +192,45 @@ Before marking complete, validate the final UI against the Figma screenshot.
 - When a matching component exists, extend it rather than creating a new one
 - Document any new components added to the design system
 
+### Color / Token Handling Rules
+
+`get_design_context` 回傳的顏色有兩種形式，處理方式不同：
+
+#### 1. 有套用 Figma Variable → 輸出 `var(--token-name, #hex)`
+
+```tsx
+// MCP 輸出範例
+text-[color:var(--gray-500,#6c757d)]
+border-[var(--gray-100,#f3f4f6)]
+```
+
+**處理方式：**
+- 查看 `tailwind.config.ts`（或 `globals.css` 的 `@theme`）是否已定義對應的 token
+- 若有 → 使用 Tailwind utility class（如 `text-gray-500`）
+- 若無 → 使用 hardcode hex fallback（如 `text-[#6c757d]`）
+- **禁止**為了對應這個 token 而手動在 `globals.css` 新增 CSS variable
+
+#### 2. 沒有套用 Variable → 直接 hardcode hex
+
+```tsx
+// MCP 輸出範例
+text-[#303030]
+bg-[#5e6999]
+```
+
+**處理方式：**
+- 直接使用 hardcode arbitrary value（如 `text-[#303030]`）
+- **禁止**自行建立 token 或 CSS variable 來包裝這個值
+
+#### Token 的 source of truth
+
+- Token 集中由 `tailwind.config.ts` 管理
+- `globals.css` 只放 Tailwind v4 的 `@theme` 基礎設定，不手動新增 CSS variable
+
+---
+
 ### Code Quality
 
-- Avoid hardcoded values - extract to constants or design tokens
 - Keep components composable and reusable
 - Add TypeScript types for component props
 - Include JSDoc comments for exported components

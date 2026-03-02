@@ -1,16 +1,6 @@
 # 使用者設定
 使用中文回答，並且保持簡潔明確。
 
-執行優先權（新增規則，適用於 Copilot Agent）：
-
-- 預設策略：當使用者明確指示「你能執行就執行」或同義句時，Agent 應優先嘗試直接執行使用者的請求行為（例如呼叫 MCP、啟動本機進程、或執行終端命令）。
-- 需先詢問的情況：只有當操作會使用或新增敏感憑證（例如 PAT / 私密金鑰）、會開啟瀏覽器進行 OAuth、會修改或覆寫 repository 檔案、或會造成不可逆的外部影響時，Agent 才在執行前再次徵求明確確認。
-- 錯誤處理：若執行失敗且可安全重試，Agent 自動重試一次；若仍失敗，回報失敗原因並列出建議修復步驟，然後請使用者提供必要授權或憑證。
-- 回報規則：每次執行前發出一行預告（說明要做什麼和預期結果）；執行後回報成功/失敗與下一步建議。
-
-範例：使用者說「可以執行」→ Agent 直接執行 MCP `get_design_context` 並解析結果；遇到授權錯誤時再請使用者登入。
-
-
 # Copilot 元件生成指南（以 Figma URL 為輸入，精簡版）
 
 目的：提供一個精簡、可執行的工作流程，讓 Copilot Agent 根據使用者提供的 Figma URL 分析並產生可交付的 React 四件套（Component.tsx、*.figma.tsx、*.test.tsx、*.stories.tsx）。
@@ -46,7 +36,11 @@
 
 小提示與限制：
 - 若 Figma 回傳的顏色只為 raw hex，請將其對應到最接近的 semantic token（勿直接 hardcode）；若 repo 缺少 token 對映，請提出工程師確認。
-- 若 component 需要 code-only variants（非 Figma 來源），在 `{ComponentName}.tsx` 的 cva 宣告旁明確標註為 code-only，且不得出現在 `.figma.tsx` 的 `figma.enum` 映射中。
+- **Props 只能來自 Figma**：React component 的 props 只能對應到 Figma component set 上明確定義的 property（variant、boolean、text、instance swap）。不得因「也許有用」而自行加入非 Figma 來源的 prop（例如 `orientation`、`size` 如果 Figma 沒定義）。
+- 若 component 需要 code-only variants（非 Figma 來源），在 `{ComponentName}.tsx` 的 cva 宣告旁明確標註為 `// code-only`，且不得出現在 `.figma.tsx` 的 `figma.enum` 映射中。
+- **stories 只覆蓋 Figma 來源的 variant**：`{ComponentName}.stories.tsx` 中每個 story 必須對應一個 Figma node 或 Figma variant。非 Figma 來源的用法不建立 story。
+- Figma property 判斷規則（詳見 `figma-implement-design` skill）：若 property 控制的是子元件數量或子元件 className，屬於呼叫端組合責任，不應轉為父元件 prop。
+- 當 session 中發現 skills/instructions 缺口或錯誤規則，應立即用 `skill-maintenance` skill 更新對應檔案。
 
 建議互動範例：
 - Agent: "我已分析該 Figma 檔案，找到 8 個 component（Button、Card、Header…）。要生成全部還是選擇？"

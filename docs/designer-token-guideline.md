@@ -1,7 +1,7 @@
-# Design Token 命名規範 — 設計師指南
+# 設計師 Figma 規範 — Handoff 指南
 
-> 本文件適用於在 Figma 中建立與維護 Variables 的設計師。
-> 遵守此規範是讓設計稿與程式碼自動同步的**前提條件**。
+> 本文件適用於在 Figma 中建立與維護設計稿的設計師。
+> 涵蓋 **Design Token 命名規範** 與 **Auto Layout 使用規範**，遵守此規範是讓設計稿與程式碼自動同步、減少 Handoff 誤差的**前提條件**。
 
 ---
 
@@ -267,8 +267,76 @@ card/border               → {color/border}
 
 ---
 
+---
+
+## Auto Layout 使用規範
+
+### 為什麼要用 Auto Layout？
+
+Figma 有兩種排版方式：
+
+| 方式 | Figma 記錄 | 工程師拿到 | 誤差風險 |
+|------|----------|-----------|--------|
+| **Auto Layout** | padding、gap、direction、fill/hug | 直接轉換為 `px-`、`gap-`、`flex-1` | 低 |
+| **絕對定位** | 畫布絕對座標 `x/y` | 需要人工換算相對 offset | 高 |
+
+當設計師使用絕對定位時，工程師必須手動計算「子元素座標 − 父元素座標」才能還原 padding，容易出錯且耗時。
+
+---
+
+### 規則：全面使用 Auto Layout
+
+**所有 Frame 必須使用 Auto Layout 排版。**
+
+#### ✅ 允許使用絕對定位的例外場景
+```
+✅ Badge 疊在圖片右上角（真正的疊層）
+✅ Tooltip 相對於 anchor 的定位
+✅ Overlay / Modal backdrop（相對於 viewport）
+```
+
+#### ❌ 禁止使用絕對定位的場景
+```
+❌ 卡片內的文字、圖片排列
+❌ 表單欄位之間的間距
+❌ Icon 與文字的水平對齊
+❌ 任何可以用 gap/padding 描述的排列
+```
+
+---
+
+### Auto Layout 屬性對照
+
+| Figma Auto Layout 設定 | CSS / Tailwind 對應 |
+|----------------------|--------------------|
+| Horizontal / Vertical | `flex-row` / `flex-col` |
+| Padding (per side) | `pt-` `pr-` `pb-` `pl-` |
+| Item spacing | `gap-` |
+| Fill container（寬/高） | `flex-1` / `w-full` / `h-full` |
+| Hug contents（寬/高） | `w-fit` / `h-fit` |
+| Clip content | `overflow-hidden` |
+| Min width / Max width | `min-w-` / `max-w-` |
+
+> **重要**：Padding 請逐邊設定（Top / Right / Bottom / Left），不要使用整體 padding，這樣工程師能精確還原不對稱的內距。
+
+---
+
+### 常見錯誤 Q&A（Auto Layout）
+
+**Q：我習慣用絕對定位拖拉，改 Auto Layout 排版很麻煩？**
+Auto Layout 一開始需要適應，但設定正確後調整內容時 frame 會自動撐開，長期維護成本更低。
+
+**Q：Auto Layout 無法做到某個效果怎麼辦？**
+先確認是否真的無法做到（大多數情況可以）。真的無法處理時，在 Figma 加上備註說明工程師應如何實作。
+
+**Q：我的設計稿已經用絕對定位了，要全部重做嗎？**
+新的 component 從現在開始全面使用 Auto Layout。既有設計稿在下次重大改版時一併修正。
+
+---
+
 ## 版本紀錄
 
 | 日期 | 版本 | 說明 |
 |------|------|------|
-| 2026-02-23 | v1.0 | 初始版本 |
+| 2026-02-23 | v1.0 | 初始版本（Design Token 命名規範） |
+| 2026-02-26 | v1.1 | 加入 Auto Layout 使用規範；文件更名為 designer-guideline.md |

@@ -1,70 +1,127 @@
 flowchart TD
+    FAIL["❌ CI 失敗<br/>阻擋 merge"]
+    WARN["⚠️ Breaking Change 警告<br/>影響範圍報告"]
+
     subgraph FIGMA["🎨 Figma（設計來源）"]
         FV["Variables<br/>Primitive → Semantic → Component"]
         FC["Components<br/>Variants + Properties + Auto Layout"]
+        FW["Figma Webhooks<br/>監聽 lastModified 變更"]
     end
 
-    subgraph TOKEN["第一層：Token 管道（完全自動化）"]
-        TS["Tokens Studio 插件<br/>匯出 tokens.json"]
-        GIT1["GitHub Repo<br/>tokens.json"]
+    subgraph TOKEN["第一層：Token 管道"]
+        TS["Tokens Studio<br/>匯出 tokens.json"]
+        TL["Token Lint<br/>命名規範 + 孤兒 token 偵測"]
+        BCD["Breaking Change Detection<br/>token 刪除或重命名時偵測"]
         SD["Style Dictionary<br/>GitHub Actions 觸發"]
         TW["tailwind.config.ts<br/>+ CSS Variables"]
     end
 
     subgraph COMP["第二層：元件生成（AI 輔助）"]
-        MCP["Figma MCP Server<br/>Figma 桌面版開啟"]
-        VSCODE["VS Code<br/>Copilot Agent Mode"]
-        RULES[".github/copilot-instructions.md<br/>元件結構規範"]
-        GEN["生成 React Component<br/>.tsx + Tailwind class"]
-        REVIEW["⚠️ 人工 Review<br/>確認 props / 結構正確"]
+        MCP["Figma MCP Server<br/>桌面版 / REST API fallback"]
+        RULES["copilot-instructions.md<br/>元件 + Code Connect + 測試規範"]
+        GEN["Copilot Agent 生成四件套<br/>Component.tsx + .figma.tsx + .test.tsx + .stories.tsx"]
+        ENG_REVIEW["⚠️ 工程師 Review<br/>props / 結構 / 測試正確性"]
     end
 
-    subgraph BIND["第三層：綁定對應關係"]
-        CC["Figma Code Connect<br/>.figma.tsx 映射檔"]
-        PUBLISH["發布到 Figma Dev Mode<br/>顯示真實 React 使用範例"]
+    subgraph TESTGATE["測試閘門（PR 自動觸發）"]
+        T_ENTRY["CI 入口<br/>PR 觸發"]
+        UNIT["Unit + Interaction Tests<br/>Vitest + Testing Library"]
+        A11Y["Accessibility Tests<br/>axe-core + storybook-addon-a11y"]
+        VRT["Visual Regression Tests<br/>Chromatic / Percy 截圖比對"]
+        T_PASS["✅ 全部通過"]
     end
 
-    subgraph REPO["程式碼 Repo"]
-        COMP_FILE["components/<br/>Button.tsx / Card.tsx / Input.tsx"]
-        SB["Storybook<br/>元件文件 + 視覺測試"]
+    subgraph DESIGN_QA["設計 QA"]
+        SB_PREV["Storybook Preview<br/>PR 觸發自動部署"]
+        DQA["⚠️ 設計師驗收<br/>比對 Figma vs 實作截圖"]
+    end
+
+    subgraph REPO["程式碼 Repo（main branch）"]
+        COMP_FILE["components/<br/>Button.tsx + .figma.tsx + .test.tsx + .stories.tsx"]
+        CC_PUB["Code Connect Published<br/>Dev Mode 顯示真實 React 用法"]
+        SB["Storybook<br/>元件文件（正式版）"]
+    end
+
+    subgraph RELEASE["發布策略"]
+        CS["Changesets<br/>semver + Changelog 自動生成"]
+        NPM["npm publish<br/>monorepo package"]
+        NOTIFY["通知下游消費者<br/>Release Notes + Breaking Change 說明"]
     end
 
     subgraph ITERATE["🔁 持續迭代"]
-        CHANGE["設計師更新 Figma 元件"]
-        REF["Copilot Agent<br/>現有元件 context + 新 Figma Link"]
-        DIFF["最小 diff 修改<br/>不重寫整個元件"]
-        PR["PR → Review → Merge"]
+        WEBHOOK["Webhook / 排程比對<br/>自動建立 GitHub Issue 或 Slack 通知"]
+        REF["Copilot Agent<br/>現有四件套 context + 新 Figma Link"]
+        DIFF["最小 diff 修改<br/>Component + .figma.tsx + test + stories 同步更新"]
+        PR["開 PR"]
     end
 
-    FV ===>|"Export Variables plugin"| TS
-    TS ===>|"Git sync"| GIT1
-    GIT1 ===>|"GitHub Actions"| SD
+    %% Token 流
+    FV ===>|"Git sync"| TS
+    TS ===>|"CI 驗證"| TL
+    TL ===>|"通過"| BCD
+    TL -.->|"命名違規"| FAIL
+    BCD ===>|"通過"| SD
+    BCD -.->|"偵測到 breaking change"| WARN
     SD ===>|"build"| TW
 
-    FC ===>|"複製 Figma Link"| MCP
-    MCP ===>|"讀取設計資料"| VSCODE
-    RULES ===>|"約束生成規則"| VSCODE
-    TW ===>|"token 對應"| VSCODE
-    VSCODE ===>|"生成程式碼"| GEN
-    GEN ===>|"送審"| REVIEW
-    REVIEW ===>|"確認正確"| COMP_FILE
+    %% Token → 元件影響鏈
+    TW -.->|"token 變更觸發 VRT 重跑"| VRT
+    WARN -.->|"影響範圍通知"| WEBHOOK
 
-    COMP_FILE ===>|"建立映射"| CC
-    CC ===>|"publish"| PUBLISH
-    PUBLISH -.->|"Dev Mode 顯示正確用法"| FC
+    %% 元件生成流
+    FC ===>|"Figma Link / REST API"| MCP
+    MCP ===>|"設計資料"| GEN
+    TW ===>|"token 對應"| GEN
+    RULES ===>|"生成規範"| GEN
+    GEN ===>|"三件套草稿"| ENG_REVIEW
+    ENG_REVIEW ===>|"工程師確認"| T_ENTRY
 
-    COMP_FILE ===>|"自動產生"| SB
+    %% 測試閘門（平行執行）
+    T_ENTRY ===>|"平行"| UNIT
+    T_ENTRY ===>|"平行"| A11Y
+    T_ENTRY ===>|"平行"| VRT
+    UNIT ===>|"通過"| T_PASS
+    A11Y ===>|"通過"| T_PASS
+    VRT ===>|"通過"| T_PASS
+    UNIT -.->|"失敗"| FAIL
+    A11Y -.->|"失敗"| FAIL
+    VRT -.->|"失敗"| FAIL
 
-    CHANGE ===>|"新 Figma Link"| REF
-    COMP_FILE -.->|"現有元件作為 context"| REF
+    %% 設計 QA（T_PASS 指向 SB_PREV，跨 subgraph 合法）
+    T_PASS ===>|"進入設計 QA"| SB_PREV
+    SB_PREV ===>|"設計師審查"| DQA
+    DQA ===>|"設計師核准"| COMP_FILE
+    DQA -.->|"設計師退回"| ENG_REVIEW
+
+    %% Repo
+    COMP_FILE ===>|"publish"| CC_PUB
+    COMP_FILE ===>|"部署"| SB
+    CC_PUB -.->|"Dev Mode 顯示正確用法"| FC
+
+    %% 發布
+    COMP_FILE ===>|"changesets version"| CS
+    CS ===>|"release"| NPM
+    NPM ===>|"通知"| NOTIFY
+
+    %% 持續迭代（PR 同樣走測試閘門）
+    FW ===>|"元件 lastModified 變更"| WEBHOOK
+    WEBHOOK ===>|"建立 Issue / 通知"| REF
+    COMP_FILE -.->|"現有元件 context"| REF
     REF ===>|"diff 式修改"| DIFF
     DIFF ===>|"提交"| PR
-    PR ===>|"merge"| COMP_FILE
+    PR ===>|"同樣走測試閘門"| T_ENTRY
 
     style FIGMA fill:#f0e6ff,stroke:#7c3aed,color:#1e1b4b
     style TOKEN fill:#e0f2fe,stroke:#0369a1,color:#0c2340
     style COMP fill:#dcfce7,stroke:#15803d,color:#052e16
-    style BIND fill:#ffe4e6,stroke:#be123c,color:#1e0a0e
+    style TESTGATE fill:#fdf4ff,stroke:#a21caf,color:#2e0a3a
+    style DESIGN_QA fill:#fff1f2,stroke:#e11d48,color:#3b0010
     style REPO fill:#fff7ed,stroke:#c2410c,color:#1c0a00
+    style RELEASE fill:#f0fdf4,stroke:#16a34a,color:#052e16
     style ITERATE fill:#fefce8,stroke:#a16207,color:#1c1400
-    style REVIEW fill:#fca5a5,stroke:#dc2626,color:#1e0000
+    style ENG_REVIEW fill:#fca5a5,stroke:#dc2626,color:#1e0000
+    style DQA fill:#fca5a5,stroke:#dc2626,color:#1e0000
+    style FAIL fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    style WARN fill:#fef9c3,stroke:#ca8a04,color:#1c1400
+    style T_PASS fill:#dcfce7,stroke:#16a34a,color:#052e16
+    style T_ENTRY fill:#f3e8ff,stroke:#9333ea,color:#2e0a3a
